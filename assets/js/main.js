@@ -143,7 +143,7 @@ function renderChrome() {
             ).join("")}
           </nav>
           <button class="menu-toggle" aria-label="${T.menu}" aria-controls="site-nav" aria-expanded="false"><span></span><span></span></button>
-          <a class="brand" href="${BASE}index.html">
+          <a class="brand" href="${BASE}">
             <span class="brand__name">22 Jalan Elok</span>
             <span class="brand__sub">${T.brandSub}</span>
           </a>
@@ -169,7 +169,7 @@ function renderChrome() {
         <div class="wrap">
           <div class="footer-grid">
             <div>
-              <a class="brand" href="${BASE}index.html" style="text-align:left">
+              <a class="brand" href="${BASE}" style="text-align:left">
                 <span class="brand__name">22 Jalan Elok</span>
                 <span class="brand__sub">${T.brandSub}</span>
               </a>

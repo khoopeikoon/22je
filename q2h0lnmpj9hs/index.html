@@ -16,11 +16,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2026113002">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2026120401">
   <style>
     body { background: var(--ivory, #f8f3eb); }
     .lo { max-width: 680px; margin: 0 auto; padding: 32px 16px 56px; }
     .lo__brand { text-align: center; font-family: "Cormorant Garamond", serif; font-size: 1.5rem; margin: 0 0 20px; }
+    .lo__brand a { color: inherit; text-decoration: none; }
     .lo__langs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 24px; }
     .lo__langs button { font: inherit; font-size: 0.85rem; padding: 6px 12px; border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 999px; cursor: pointer; }
     .lo__langs button[aria-pressed="true"] { background: var(--espresso, #2b2018); color: var(--ivory, #f8f3eb); border-color: var(--espresso, #2b2018); }
@@ -47,7 +48,7 @@
 </head>
 <body>
   <main class="lo">
-    <p class="lo__brand">22 Jalan Elok</p>
+    <p class="lo__brand"><a id="lo-home" href="/">22 Jalan Elok</a></p>
     <div class="lo__langs" role="group" aria-label="Language">
       <button type="button" data-set="en">English</button>
       <button type="button" data-set="zh-Hans">中文</button>
@@ -128,7 +129,12 @@
   <script>
     (function () {
       var btns = document.querySelectorAll("[data-set]");
-      function mark() { btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === document.documentElement.lang)); }); }
+      var home = document.getElementById("lo-home"), dirs = { "zh-Hans": "/zh/", ja: "/ja/", es: "/es/", fr: "/fr/" };
+      function mark() {
+        var l = document.documentElement.lang;
+        btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === l)); });
+        home.href = dirs[l] || "/";
+      }
       btns.forEach(function (b) {
         b.addEventListener("click", function () {
           document.documentElement.lang = b.dataset.set;
